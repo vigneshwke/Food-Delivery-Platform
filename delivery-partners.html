@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Partners – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/deliveryPartners-DvmJY8na.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="delivery">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Delivery Partner Fleet</h1>
+            <p>Track rider availability, assign orders, and inspect delivery history.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAddPartnerBtn"><i class="fa-solid fa-user-plus"></i> Add Partner</button>
+        </div>
+
+        <div class="card mb-3">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="text" id="partnerSearchInput" class="form-control" style="max-width:280px;" placeholder="Search name, ID, vehicle...">
+            <select id="partnerStatusFilter" class="form-control" style="max-width:200px;">
+              <option value="">All Statuses</option>
+              <option value="Available">Available</option>
+              <option value="On Delivery">On Delivery</option>
+              <option value="Break">Break</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="partnersGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Partner Modal -->
+  <div class="modal-backdrop" id="partnerFormModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="partnerModalTitle">Add Delivery Partner</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="partnerForm">
+        <input type="hidden" id="dpEditId">
+        <div class="form-grid-2">
+          <div class="form-group"><label for="dpName">Full Name *</label><input type="text" id="dpName" class="form-control" required></div>
+          <div class="form-group"><label for="dpPhone">Phone Number *</label><input type="text" id="dpPhone" class="form-control" required></div>
+          <div class="form-group"><label for="dpVehicleType">Vehicle Type</label>
+            <select id="dpVehicleType" class="form-control"><option>Electric Scooter</option><option>Motorcycle</option><option>Scooter</option></select>
+          </div>
+          <div class="form-group"><label for="dpVehicleNum">Vehicle Number *</label><input type="text" id="dpVehicleNum" class="form-control" placeholder="TN 38 EV 1234" required></div>
+          <div class="form-group"><label for="dpStatus">Status</label>
+            <select id="dpStatus" class="form-control"><option>Available</option><option>On Delivery</option><option>Break</option><option>Offline</option></select>
+          </div>
+          <div class="form-group"><label for="dpRating">Rating</label><input type="number" id="dpRating" class="form-control" step="0.1" min="1" max="5" value="4.8"></div>
+          <div class="form-group" style="grid-column:1 / -1;"><label for="dpTrips">Total Deliveries</label><input type="number" id="dpTrips" class="form-control" value="0" min="0"></div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3" style="width:100%;">Save Partner</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Order Modal -->
+  <div class="modal-backdrop" id="assignOrderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Assign Active Order</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="assignOrderForm">
+        <input type="hidden" id="assignPartnerId">
+        <p id="assignPartnerLabel" class="mb-2"></p>
+        <div class="form-group mb-3">
+          <label for="assignOrderSelect">Select Order</label>
+          <select id="assignOrderSelect" class="form-control" required></select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Assignment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delivery History Modal -->
+  <div class="modal-backdrop" id="partnerHistoryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Partner Delivery History</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="partnerHistoryBody"></div>
+    </div>
+  </div>
+
+</body>
+</html>

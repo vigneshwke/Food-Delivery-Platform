@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Optimization – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/routes-DwFvMq3M.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="routes">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Smart Route Optimization</h1>
+            <p>Calculate coordinate-based Haversine distances, compare corridors, and suggest the shortest delivery route.</p>
+          </div>
+          <span class="badge badge-success"><i class="fa-solid fa-route"></i> Shortest-Path Engine Active</span>
+        </div>
+
+        <div class="card mb-3">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <div class="form-group" style="flex:1;min-width:240px;">
+              <label for="routeOrderSelect">Select Order Route</label>
+              <select id="routeOrderSelect" class="form-control"></select>
+            </div>
+            <div class="form-group" style="flex:1;min-width:220px;">
+              <label for="routePartnerSelect">Assigned Delivery Partner</label>
+              <select id="routePartnerSelect" class="form-control"></select>
+            </div>
+            <div class="form-group" style="align-self:flex-end;">
+              <button type="button" class="btn btn-primary" id="optimizeRouteBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimize Route</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="routesRoot"></div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

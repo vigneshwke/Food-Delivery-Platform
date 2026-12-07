@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-banner">
+      <div>
+        <a href="index.html" class="brand-mark" style="color:#fff;margin-bottom:28px;">
+          <img src="assets/icons/logo.svg" alt="DeliveryPro">
+          <div>Delivery<span>Pro</span></div>
+        </a>
+        <h2>Role-Based Logistics Portal</h2>
+        <p style="color:rgba(255,255,255,0.82);font-size:0.94rem;">Sign in as Admin, Restaurant Manager, Delivery Partner, or Customer to experience customized navigation and controls.</p>
+      </div>
+
+      <div>
+        <strong style="color:#FED7AA;font-size:0.84rem;">1-Click Fill Demo Accounts (Pwd: Password@123):</strong>
+        <div class="role-demo-grid">
+          <button type="button" class="btn btn-primary btn-sm" data-demo-role="Admin">Admin</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-role="Restaurant Manager">Restaurant Mgr</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-role="Delivery Partner">Delivery Partner</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-role="Customer">Customer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;" class="mb-2">
+        <h1>Sign In</h1>
+        <button type="button" class="topbar-btn" data-dp-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+      <p class="text-muted mb-3">Access your DeliveryPro dashboard workspace.</p>
+
+      <form id="dpLoginForm" novalidate>
+        <div class="form-group mb-2">
+          <label for="dpLoginEmail">Email Address</label>
+          <input type="email" id="dpLoginEmail" class="form-control" placeholder="admin@deliverypro.in" required>
+        </div>
+        <div class="form-group mb-2">
+          <label for="dpLoginPassword">Password</label>
+          <div class="password-field">
+            <input type="password" id="dpLoginPassword" class="form-control" placeholder="Enter password" required>
+            <button type="button" class="password-toggle" data-toggle-password="dpLoginPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <p id="dpLoginErr" class="form-error mb-2"></p>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+
+      <p class="text-center mt-3 text-muted" style="font-size:0.9rem;">
+        Don't have an account? <a href="register.html" class="text-primary" style="font-weight:700;">Register Here</a> • <a href="index.html">Home</a>
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

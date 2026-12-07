@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/restaurants-JKXkjrpe.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="restaurants">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Restaurant Partners</h1>
+            <p>Manage South Indian partner kitchens, cuisines, and live open/closed availability.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAddRestBtn"><i class="fa-solid fa-plus"></i> Add Restaurant</button>
+        </div>
+
+        <div class="card mb-3">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="text" id="restSearchInput" class="form-control" style="max-width:300px;" placeholder="Search restaurant or city...">
+            <select id="restCuisineFilter" class="form-control" style="max-width:240px;"></select>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="restaurantsGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Restaurant Modal -->
+  <div class="modal-backdrop" id="restaurantFormModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="restModalTitle">Add Restaurant Partner</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="restaurantForm">
+        <input type="hidden" id="restEditId">
+        <div class="form-grid-2">
+          <div class="form-group"><label for="restName">Restaurant Name *</label><input type="text" id="restName" class="form-control" required></div>
+          <div class="form-group"><label for="restCuisine">Cuisine Type *</label><input type="text" id="restCuisine" class="form-control" placeholder="e.g. Chettinad" required></div>
+          <div class="form-group"><label for="restLocation">Location *</label><input type="text" id="restLocation" class="form-control" required></div>
+          <div class="form-group"><label for="restContact">Contact Number</label><input type="text" id="restContact" class="form-control" placeholder="+91 422 254 1122"></div>
+          <div class="form-group"><label for="restRating">Rating</label><input type="number" id="restRating" class="form-control" step="0.1" min="1" max="5" value="4.6"></div>
+          <div class="form-group"><label for="restHours">Opening Hours</label><input type="text" id="restHours" class="form-control" value="08:00 AM - 10:30 PM"></div>
+          <div class="form-group"><label for="restEta">Delivery Time</label><input type="text" id="restEta" class="form-control" value="30 mins"></div>
+          <div class="form-group"><label for="restStatus">Status</label>
+            <select id="restStatus" class="form-control"><option value="Open">Open</option><option value="Closed">Closed</option></select>
+          </div>
+          <div class="form-group" style="grid-column:1 / -1;"><label for="restImage">Image URL (Optional)</label><input type="url" id="restImage" class="form-control" placeholder="https://..."></div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3" style="width:100%;">Save Restaurant</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

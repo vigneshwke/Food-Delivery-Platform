@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" crossorigin src="/assets/dashboard-uHz7obZM.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="dashboard">
+  <div class="dp-loader" id="dpLoader"><div class="dp-spinner"></div><strong class="font-display">DeliveryPro</strong></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Operations Dashboard</h1>
+            <p>Real-time logistics overview across restaurants, riders, orders, and revenue.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="orders.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Manage Orders</a>
+            <a href="reports.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-download"></i> Export Reports</a>
+          </div>
+        </div>
+
+        <!-- 6 KPI Cards -->
+        <section class="kpi-grid" id="dashKpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Total Orders</span><strong id="kpiTotalOrders">0</strong><span class="text-success" style="font-size:0.76rem;"><i class="fa-solid fa-arrow-trend-up"></i> Live Synced</span></div>
+            <div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fa-solid fa-bag-shopping"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Total Revenue</span><strong id="kpiTotalRevenue">₹0</strong><span class="text-success" style="font-size:0.76rem;">Excl. Cancelled</span></div>
+            <div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Active Deliveries</span><strong id="kpiActiveDeliveries">0</strong><span class="text-muted" style="font-size:0.76rem;">In Progress</span></div>
+            <div class="kpi-icon" style="background:var(--info-soft);color:var(--info);"><i class="fa-solid fa-truck-fast"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Total Restaurants</span><strong id="kpiTotalRestaurants">0</strong><span class="text-muted" style="font-size:0.76rem;">Partner Kitchens</span></div>
+            <div class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);"><i class="fa-solid fa-store"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Total Customers</span><strong id="kpiTotalCustomers">0</strong><span class="text-muted" style="font-size:0.76rem;">Registered Accounts</span></div>
+            <div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-meta"><span>Available Partners</span><strong id="kpiAvailablePartners">0</strong><span class="text-success" style="font-size:0.76rem;">Ready for Dispatch</span></div>
+            <div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fa-solid fa-motorcycle"></i></div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-grid-main">
+          <div class="card">
+            <h3 class="mb-2">Daily Revenue Trend</h3>
+            <div class="chart-box"><canvas id="dailyRevenueChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 class="mb-2">Order Status Distribution</h3>
+            <div class="chart-box"><canvas id="orderStatusChart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="grid-2 mb-3">
+          <div class="card">
+            <h3 class="mb-2">Weekly Order Statistics</h3>
+            <div class="chart-box"><canvas id="weeklyOrdersChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;" class="mb-2">
+              <h3>Recent Orders</h3>
+              <a href="orders.html" class="btn btn-ghost btn-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="dp-table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Restaurant</th><th>Amount</th><th>Status</th><th>Track</th></tr></thead>
+                <tbody id="dashRecentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom 3 Widgets -->
+        <section class="grid-3">
+          <div class="card">
+            <h3 class="mb-2"><i class="fa-solid fa-award text-primary"></i> Top-Performing Restaurants</h3>
+            <div class="timeline-list" id="dashTopRestaurants"></div>
+          </div>
+          <div class="card">
+            <h3 class="mb-2"><i class="fa-solid fa-motorcycle text-primary"></i> Delivery Partner Performance</h3>
+            <div class="timeline-list" id="dashPartnerPerf"></div>
+          </div>
+          <div class="card">
+            <h3 class="mb-2"><i class="fa-solid fa-clock-rotate-left text-primary"></i> Recent Activities</h3>
+            <div class="timeline-list" id="dashActivities"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

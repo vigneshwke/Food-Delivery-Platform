@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeliveryPro – Smart Food Delivery & Logistics Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dp-loader" id="dpLoader"><div class="dp-spinner"></div><strong class="font-display">DeliveryPro</strong></div>
+
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="brand-mark">
+        <img src="assets/icons/logo.svg" alt="DeliveryPro Logo">
+        <div>Delivery<span>Pro</span></div>
+      </a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" class="topbar-btn" data-dp-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-outline btn-sm">Register</a>
+        <a href="pages/dashboard.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-gauge-high"></i> Open Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div class="container landing-hero-grid">
+        <div>
+          <span class="badge badge-orange mb-2" style="background:rgba(249,115,22,0.2);color:#FED7AA;border:1px solid rgba(254,215,170,0.3);">
+            <i class="fa-solid fa-bolt"></i> Data Alcott Systems • Task WD-RES-005
+          </span>
+          <h1>Smart Food Delivery & Logistics Management</h1>
+          <p>Orchestrate restaurants, delivery partners, real-time route optimization, live order tracking, payments, and analytics in one unified SaaS platform.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="pages/dashboard.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-rocket"></i> Launch Admin Dashboard</a>
+            <a href="pages/tracking.html" class="btn btn-ghost btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);"><i class="fa-solid fa-location-crosshairs"></i> Live Order Tracker</a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;" class="mb-2">
+            <strong><i class="fa-solid fa-tower-broadcast text-primary"></i> Live Platform Snapshot</strong>
+            <span class="badge badge-success">All Systems Online</span>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:16px;" id="landingLiveStats">
+            <div style="background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;">
+              <span style="font-size:0.78rem;color:#CBD5E1;">Total Orders</span>
+              <strong id="lsOrders" style="display:block;font-size:1.55rem;color:#fff;">--</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;">
+              <span style="font-size:0.78rem;color:#CBD5E1;">Total Revenue</span>
+              <strong id="lsRevenue" style="display:block;font-size:1.55rem;color:#FED7AA;">--</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;">
+              <span style="font-size:0.78rem;color:#CBD5E1;">Active Restaurants</span>
+              <strong id="lsRest" style="display:block;font-size:1.55rem;color:#fff;">--</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:14px;border-radius:12px;">
+              <span style="font-size:0.78rem;color:#CBD5E1;">Available Riders</span>
+              <strong id="lsRiders" style="display:block;font-size:1.55rem;color:#4ADE80;">--</strong>
+            </div>
+          </div>
+
+          <p style="font-size:0.84rem;color:#CBD5E1;margin-bottom:10px;">Instant 1-Click Role Switcher:</p>
+          <div class="role-demo-grid">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.DeliveryAuth.loginWithDemoRole('Admin')">Admin View</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.DeliveryAuth.loginWithDemoRole('Restaurant Manager')">Restaurant Mgr</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.DeliveryAuth.loginWithDemoRole('Delivery Partner')">Delivery Partner</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.DeliveryAuth.loginWithDemoRole('Customer')">Customer Portal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding:56px 20px;">
+      <div class="text-center mb-3">
+        <span class="badge badge-orange mb-1">10 Interconnected Modules</span>
+        <h2 style="font-size:2rem;">Complete Logistics Suite</h2>
+        <p class="text-muted">Jump directly into any operational module below.</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <a href="pages/dashboard.html" class="card"><i class="fa-solid fa-chart-pie text-primary mb-1" style="font-size:1.4rem;"></i><h3>Admin Dashboard</h3><p class="text-muted">Live KPIs, Chart.js revenue & order analytics, and activity stream.</p></a>
+        <a href="pages/orders.html" class="card"><i class="fa-solid fa-box-open text-primary mb-1" style="font-size:1.4rem;"></i><h3>Order Management</h3><p class="text-muted">Full CRUD order creation, status transitions, and multi-filter table.</p></a>
+        <a href="pages/restaurants.html" class="card"><i class="fa-solid fa-store text-primary mb-1" style="font-size:1.4rem;"></i><h3>Restaurants</h3><p class="text-muted">South Indian partner restaurants with live availability toggles.</p></a>
+        <a href="pages/delivery-partners.html" class="card"><i class="fa-solid fa-motorcycle text-primary mb-1" style="font-size:1.4rem;"></i><h3>Delivery Partners</h3><p class="text-muted">Fleet management, order assignment, and delivery history logs.</p></a>
+        <a href="pages/tracking.html" class="card"><i class="fa-solid fa-location-crosshairs text-primary mb-1" style="font-size:1.4rem;"></i><h3>Live Tracking</h3><p class="text-muted">6-stage simulated order progress, ETA, and map visualization.</p></a>
+        <a href="pages/routes.html" class="card"><i class="fa-solid fa-route text-primary mb-1" style="font-size:1.4rem;"></i><h3>Route Optimization</h3><p class="text-muted">Coordinate-based shortest-path finder and route comparison.</p></a>
+        <a href="pages/payments.html" class="card"><i class="fa-solid fa-credit-card text-primary mb-1" style="font-size:1.4rem;"></i><h3>Payment Ledger</h3><p class="text-muted">UPI, Card, COD, Wallet transactions with simulated processing & refunds.</p></a>
+        <a href="pages/customers.html" class="card"><i class="fa-solid fa-users text-primary mb-1" style="font-size:1.4rem;"></i><h3>Customers</h3><p class="text-muted">CRM profiles, lifetime spending metrics, and order history.</p></a>
+        <a href="pages/reports.html" class="card"><i class="fa-solid fa-file-export text-primary mb-1" style="font-size:1.4rem;"></i><h3>Reports & Export</h3><p class="text-muted">Daily/weekly/monthly reports with CSV & PDF download.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--navy);color:#CBD5E1;padding:26px 0;text-align:center;font-size:0.88rem;">
+    <div class="container">
+      &copy; 2026 DeliveryPro • Data Alcott Systems (Task ID: WD-RES-005). Built with HTML5, CSS3, Vanilla JS & Chart.js.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module">
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.DeliveryApp) return;
+      const d = window.DeliveryApp.getData();
+      const rev = d.orders.filter((o) => o.status !== 'Cancelled').reduce((s, o) => s + Number(o.amount), 0);
+      document.getElementById('lsOrders').textContent = d.orders.length;
+      document.getElementById('lsRevenue').textContent = window.DeliveryApp.formatINR(rev);
+      document.getElementById('lsRest').textContent = d.restaurants.filter((r) => r.status === 'Open').length + '/' + d.restaurants.length;
+      document.getElementById('lsRiders').textContent = d.partners.filter((p) => p.status === 'Available').length;
+    });
+  </script>
+</body>
+</html>

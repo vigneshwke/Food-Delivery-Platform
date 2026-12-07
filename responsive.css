@@ -1,0 +1,73 @@
+/* ==========================================================================
+   DeliveryPro – Responsive Breakpoints (Desktop, Tablet, Mobile)
+   Company: Data Alcott Systems | Task ID: WD-RES-005
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .kpi-grid,
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid-main,
+  .landing-hero-grid,
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+  .tracking-stepper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  }
+  .sidebar-close,
+  .sidebar-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content {
+    padding: 16px;
+  }
+  .topbar {
+    padding: 0 14px;
+  }
+  .global-search-wrap {
+    display: none;
+  }
+  .kpi-grid,
+  .kpi-grid-4,
+  .form-grid-2,
+  .tracking-stepper,
+  .role-demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .user-chip .user-chip-name {
+    display: none;
+  }
+  .support-chat-box {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews & Ratings – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/reviews-CzfzfdTA.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="reviews">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Reviews & Ratings</h1>
+            <p>Monitor restaurant and delivery partner feedback with 5-star moderation tools.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.DeliveryApp.openModal('addReviewModal')"><i class="fa-solid fa-plus"></i> Add Sample Review</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-meta"><span>Avg Restaurant Rating</span><strong id="avgRestRating">0.0</strong></div><div class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);"><i class="fa-solid fa-star"></i></div></div>
+          <div class="kpi-card"><div class="kpi-meta"><span>Avg Partner Rating</span><strong id="avgPartRating">0.0</strong></div><div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fa-solid fa-motorcycle"></i></div></div>
+          <div class="kpi-card"><div class="kpi-meta"><span>Total Reviews</span><strong id="totalRevCount">0</strong></div><div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fa-solid fa-comments"></i></div></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="text" id="revSearchInput" class="form-control" style="max-width:260px;" placeholder="Search restaurant, rider, comment...">
+            <select id="revTypeFilter" class="form-control" style="max-width:200px;">
+              <option value="">All Categories</option>
+              <option value="Restaurant">Restaurant</option>
+              <option value="Delivery Partner">Delivery Partner</option>
+            </select>
+            <select id="revStarFilter" class="form-control" style="max-width:170px;">
+              <option value="">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="reviewsGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Review Modal -->
+  <div class="modal-backdrop" id="addReviewModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3>Add Customer Review</h3><button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="addReviewForm">
+        <div class="form-group mb-2"><label for="newRevType">Review For</label><select id="newRevType" class="form-control"><option>Restaurant</option><option>Delivery Partner</option></select></div>
+        <div class="form-group mb-2"><label for="newRevTarget">Restaurant / Partner Name *</label><input type="text" id="newRevTarget" class="form-control" placeholder="e.g. Kovai Kitchen" required></div>
+        <div class="form-group mb-2"><label for="newRevCustomer">Customer Name *</label><input type="text" id="newRevCustomer" class="form-control" placeholder="e.g. Anitha Krishnan" required></div>
+        <div class="form-group mb-2"><label for="newRevRating">Star Rating</label><select id="newRevRating" class="form-control"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select></div>
+        <div class="form-group mb-3"><label for="newRevComment">Feedback *</label><textarea id="newRevComment" rows="3" class="form-control" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Publish Review</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

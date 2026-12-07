@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Management – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/payments-dW28jA7f.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="payments">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Payments & Transactions</h1>
+            <p>Monitor UPI, card, wallet, net banking, and COD transactions with simulated processing and refunds.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.DeliveryApp.openModal('simPaymentModal')"><i class="fa-solid fa-bolt"></i> Simulate Payment</button>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4">
+          <div class="kpi-card"><div class="kpi-meta"><span>Settled Revenue</span><strong id="payKpiPaid">₹0</strong></div><div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fa-solid fa-circle-check"></i></div></div>
+          <div class="kpi-card"><div class="kpi-meta"><span>Pending COD</span><strong id="payKpiPending">₹0</strong></div><div class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);"><i class="fa-regular fa-clock"></i></div></div>
+          <div class="kpi-card"><div class="kpi-meta"><span>Refunded</span><strong id="payKpiRefunded">₹0</strong></div><div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fa-solid fa-rotate-left"></i></div></div>
+          <div class="kpi-card"><div class="kpi-meta"><span>Failed Txns</span><strong id="payKpiFailed">0</strong></div><div class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i></div></div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="paySearchInput" class="form-control" style="max-width:260px;" placeholder="Search Txn ID, Order, Customer...">
+            <select id="payStatusFilter" class="form-control" style="max-width:190px;">
+              <option value="">All Statuses</option>
+              <option value="Successful">Successful</option>
+              <option value="Pending">Pending</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+            <select id="payMethodFilter" class="form-control" style="max-width:200px;">
+              <option value="">All Methods</option>
+              <option value="UPI">UPI</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Mobile Wallet">Mobile Wallet</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="dp-table">
+              <thead>
+                <tr><th>Txn ID</th><th>Order ID</th><th>Customer</th><th>Method</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Simulate Payment Modal -->
+  <div class="modal-backdrop" id="simPaymentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Simulate Payment Processing</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="simPaymentForm">
+        <div class="form-group mb-2"><label for="simPayOrderId">Order ID</label><input type="text" id="simPayOrderId" class="form-control" value="ORD-5006" required></div>
+        <div class="form-group mb-2"><label for="simPayCustomer">Customer Name</label><input type="text" id="simPayCustomer" class="form-control" value="Gayathri S" required></div>
+        <div class="form-group mb-2"><label for="simPayMethod">Payment Method</label>
+          <select id="simPayMethod" class="form-control">
+            <option value="UPI">UPI</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Net Banking">Net Banking</option>
+            <option value="Mobile Wallet">Mobile Wallet</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+        </div>
+        <div class="form-group mb-3"><label for="simPayAmount">Amount (₹)</label><input type="number" id="simPayAmount" class="form-control" value="380" min="1" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Authorize & Complete Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Txn Detail Modal -->
+  <div class="modal-backdrop" id="txnDetailModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3>Transaction Receipt</h3><button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="txnDetailBody"></div>
+    </div>
+  </div>
+
+</body>
+</html>

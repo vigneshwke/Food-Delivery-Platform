@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/tracking-W0O9_Isc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="tracking">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Real-Time Order Tracking</h1>
+            <p>Search any Order ID to follow live preparation, dispatch, and doorstep delivery.</p>
+          </div>
+          <span class="badge badge-info"><i class="fa-solid fa-circle-info"></i> Simulated Live Tracking (Frontend-Only Project)</span>
+        </div>
+
+        <div class="card mb-3">
+          <form id="trackSearchForm" class="filter-bar">
+            <input type="text" id="trackOrderInput" class="form-control" style="max-width:260px;" placeholder="Enter Order ID (e.g. ORD-5001)">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Track Order</button>
+          </form>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="trackQuickChips"></div>
+        </div>
+
+        <div id="trackingRoot"></div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Management – DeliveryPro</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-DoLKT7dL.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/assets/customers-BM7ujZwF.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-BghzIlXZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BBVxCx1K.css">
+</head>
+<body data-page="customers">
+  <div class="app-shell">
+    <aside class="sidebar" id="dpSidebar"></aside>
+    <div class="app-main">
+      <header class="topbar" id="dpTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Customer Management</h1>
+            <p>View customer profiles, total orders, lifetime spending, and delivery history.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAddCustBtn"><i class="fa-solid fa-user-plus"></i> Add Customer</button>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="custSearchInput" class="form-control" style="max-width:320px;" placeholder="Search customer name, email, phone, city...">
+          </div>
+          <div class="table-responsive">
+            <table class="dp-table">
+              <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Address</th><th>Orders</th><th>Total Spend</th><th>Actions</th></tr></thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Customer Modal -->
+  <div class="modal-backdrop" id="customerFormModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="custModalTitle">Add New Customer</h3>
+        <button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="customerForm">
+        <input type="hidden" id="custEditId">
+        <div class="form-group mb-2"><label for="custName">Full Name *</label><input type="text" id="custName" class="form-control" required></div>
+        <div class="form-group mb-2"><label for="custEmail">Email *</label><input type="email" id="custEmail" class="form-control" required></div>
+        <div class="form-group mb-2"><label for="custPhone">Phone Number *</label><input type="text" id="custPhone" class="form-control" required></div>
+        <div class="form-group mb-3"><label for="custAddress">Delivery Address</label><input type="text" id="custAddress" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Profile Modal -->
+  <div class="modal-backdrop" id="custDetailModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3>Customer Profile</h3><button type="button" class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="custDetailBody"></div>
+    </div>
+  </div>
+
+</body>
+</html>
